@@ -73,16 +73,17 @@ class RegistroUsuario:
 class PrestamosLibros:
     def __init__(self):
 
-    def Prestar(self,libros,usuarios):
-        codigo_libro_buscado = input("Ingresar el codigo del libro a prestar: ")
-        if codigo_libro_buscado in self.libros:
-            libroprestado = self.libros[codigo_libro_buscado]
-            codigo_buscado_user = input("Ingresar el codigo del libro a prestar: ")
-            if codigo_buscado_user in self.usuarios:
-                libroprestado = self.usuarios[codigo_buscado_user]
-                del self.usuarios[codigo_buscado_user]
-                print("Libro dado en prestamo.\n")
+        def Prestar(libros,usuarios):
+            codigo_libro_buscado = input("Ingresar el codigo del libro a prestar: ")
+            if codigo_libro_buscado in libros:
+                libroprestado = libros[codigo_libro_buscado]
+                codigo_buscado_user = input("Ingresar el codigo del libro a prestar: ")
+                if codigo_buscado_user in usuarios:
+                    libroprestado = usuarios[codigo_buscado_user]
+                    usuarios.LibroPrestados[codigo_buscado_user] = libroprestado
+                    del libros[codigo_buscado_user]
+                    print("Libro dado en prestamo.\n")
+                else:
+                    print("Usuario no encontrado.\n")
             else:
-                print("Usuario no encontrado.\n")
-        else:
-            print("Libro no encontrado.\n")
+                print("Libro no encontrado.\n")
