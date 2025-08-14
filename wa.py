@@ -36,18 +36,53 @@ class RegistroLibros:
         for i, libros in enumerate(self.libros.values(), start=1):
             print(f"{i}. {libros.mostrar_info()}")
         print()
+class Usuario:
+    def __init__(self, nombre, carnet, carrera):
+        self.nombre = nombre
+        self.carnet = carnet
+        self.carrera = carrera
+        self.LibrosPrestados={}
+    def mostrar_info_user(self):
+        return f"Carnet: {self.carnet} - Nombre: {self.nombre} - Carrera: {self.carrera}"
+
+class RegistroUsuario:
+    def __init__(self):
+        self.usuarios = {}
+
+    def agregar_user(self):
+
+            carne = input("Ingresar carne del usuario: ")
+            if carne in self.usuarios:
+                print("Ya existe un usuario bajo este codigo.\n")
+                return
+
+            name = input("Ingresar nombre del usuario: ")
+            carrera = input("Ingresar carreca que cursa el usuario: ")
+            self.usuarios[carne] = Usuario(name,carne,carrera)
+            print("Usuario agregado.\n")
+    def mostrar_user(self):
+        if not self.usuarios:
+            print("No hay usuarios registrados.\n")
+            return
+
+        print("\nLista de usuarios registrados.\n:")
+        for i, usuarioss in enumerate(self.usuarios.values(), start=1):
+            print(f"{i}. {usuarioss.mostrar_info_user()}")
+        print()
 
 class PrestamosLibros:
     def __init__(self):
-        self.LibrosPrestados = {}
 
-    def Prestar(self,libros):
-        codigo_buscado = input("Ingresar el codigo del libro a prestar: ")
+    def Prestar(self,libros,usuarios):
+        codigo_libro_buscado = input("Ingresar el codigo del libro a prestar: ")
         if codigo_buscado in self.libros:
             libroprestado = self.libros[codigo_buscado]
-
-            del self.libros[codigo_buscado]
-            print("Libro dado en prestamo.\n")
+            codigo_buscado = input("Ingresar el codigo del libro a prestar: ")
+            if codigo_buscado in self.libros:
+                libroprestado = self.libros[codigo_buscado]
+                del self.libros[codigo_buscado]
+                print("Libro dado en prestamo.\n")
+            else:
+                print("Usuario no encontrado.\n")
         else:
             print("Libro no encontrado.\n")
-
